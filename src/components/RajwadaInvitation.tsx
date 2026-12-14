@@ -92,7 +92,6 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
         {print(3, 'raj-low-left', 'Wedding rings', 16)}
         {print(4, 'raj-low-right', "Groom's hand", -8)}
       </div>
-      <div className="union-seal" aria-hidden="true">✦</div>
       <p className="raj-hint">Tap a photo to open it</p>
       {!compact && opened && <UnionScene/>}
     </header>

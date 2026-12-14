@@ -4,7 +4,7 @@ This checklist tracks work that is not yet complete in the current repository. P
 
 ## P0 — Verify the current foundation
 
-- [ ] Install dependencies and run `npm run build`; fix all TypeScript and Vite build errors.
+- [x] Install dependencies and run `npm run build`; fix all TypeScript and Vite build errors.
 - [x] Add a GitHub Actions workflow that installs dependencies and runs the production build on pushes and pull requests.
 - [ ] Create a Supabase project for a test environment and apply `supabase/schema.sql`.
 - [ ] Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and Auth redirect URLs in local and hosting environments.
@@ -21,7 +21,7 @@ This checklist tracks work that is not yet complete in the current repository. P
 - [x] Gate cloud dashboard and invitation creation/editing behind sign-in. Track remaining session/ownership integration tests in [issue #1](https://github.com/manojmehra9014/ShaadiStories/issues/1).
 - [ ] Add dedicated loading states to dashboard, public invitation and RSVP views. Error notices and empty states are present.
 - [x] Fix editor Preview mode so the editor panel hides correctly.
-- [ ] Refresh the RSVP list after new submissions and handle failed response loading visibly.
+- [x] Refresh the RSVP list after new submissions and handle failed response loading visibly. Owner RSVP view has a Refresh button with a visible error notice.
 - [ ] Add a server-backed unique-slug availability check before publishing (friendly database conflict message is implemented).
 - [ ] Ensure invitation and RSVP IDs use the database-generated UUID strategy consistently in cloud mode.
 - [ ] Review the `owner_id` default and insert/upsert behavior against the RLS policies; add integration coverage.
@@ -32,8 +32,10 @@ This checklist tracks work that is not yet complete in the current repository. P
 ## P1 — Security and privacy
 
 - [x] Add a server-side RSVP Edge Function with validation and per-IP/per-invitation rate limiting (5 attempts per 10 minutes). Apply migration and deploy function before production. Track rollout verification in [issue #2](https://github.com/manojmehra9014/ShaadiStories/issues/2).
-- [x] Add client-side length, required-field, URL and RSVP input validation.\n- [x] Validate RSVP name, attendance, guest count and message in the server-side Edge Function.
-- [x] Add an owner dashboard action to remove inappropriate RSVP responses.\n- [ ] Add RSVP spam monitoring and alerting.
+- [x] Add client-side length, required-field, URL and RSVP input validation.
+- [x] Validate RSVP name, attendance, guest count and message in the server-side Edge Function.
+- [x] Add an owner dashboard action to remove inappropriate RSVP responses.
+- [ ] Add RSVP spam monitoring and alerting.
 - [ ] Review the public storage bucket decision; document which assets are public and avoid uploading private guest data.
 - [ ] Add image MIME/type/size validation and safe upload paths before enabling user uploads.
 - [ ] Add privacy policy, terms of service and a clear data-retention/deletion process.
@@ -42,12 +44,12 @@ This checklist tracks work that is not yet complete in the current repository. P
 ## P2 — Core invitation experience
 
 - [ ] Implement real image upload, preview, crop and replacement using Supabase Storage.
-- [ ] Render the selected cover image in the invitation preview and public page.
-- [ ] Implement optional music playback with user-controlled play/pause and sensible mobile behavior.
+- [x] Render the selected cover image in the invitation preview and public page. Editor accepts an https cover photo link; the card and cover fall back to the template photo. Real uploads remain under the Storage item above.
+- [x] Implement optional music playback with user-controlled play/pause and sensible mobile behavior. YouTube audio starts on the tap that opens the card; play/pause control in the invitation.
 - [ ] Add richer invitation sections such as photo gallery, family details, map/directions link and dress code.
 - [ ] Add more editable templates and ensure template changes preserve invitation content.
 - [ ] Add language/localization support, including Hindi and regional wedding copy.
-- [ ] Add guest RSVP export (CSV) and summary counts by attendance.
+- [x] Add guest RSVP export (CSV) and summary counts by attendance. Counts for accepting, maybe, declining and expected guests.
 - [ ] Add invitation preview metadata and social share image/title/description for messaging apps.
 - [x] Add a live wedding countdown to invitation previews and public pages.
 - [ ] Add timezone-aware countdown handling and a calendar event download.
@@ -110,10 +112,10 @@ This checklist tracks work that is not yet complete in the current repository. P
 ### Motion system — purposeful, restrained and performant
 - [ ] Define one motion language across the landing page, template cards, editor and public invitation. Motion must explain hierarchy or state, not decorate every element.
 - [ ] Hero entrance: 500–700 ms total, opacity + 16–24 px vertical movement; stagger children by 70–100 ms. Avoid large 3D rotations and long intro delays.
-- [ ] Scroll reveals: 450–650 ms, translateY 20–28 px, once per section; avoid reversing/replaying content on every small scroll movement.
+- [x] Scroll reveals: 450–650 ms, translateY 20–28 px, once per section; avoid reversing/replaying content on every small scroll movement.
 - [ ] Template cards: hover lift 3–4 px and image scale 1.02–1.035 over 220–300 ms; no card tilt on touch devices. Keep CTA visible on keyboard focus and touch.
 - [ ] Primary buttons: 160–220 ms color/position feedback; pressed scale 0.98. Never delay the action behind animation.
-- [ ] Invitation opening: one short cover reveal (700–1000 ms), then names and event details; scroll sections use subtle fade/translate only. Avoid continuous floating petals, repeated rotations and competing entrance effects.
+- [x] Invitation opening: one short cover reveal (700–1000 ms), then names and event details; scroll sections use subtle fade/translate only. Avoid continuous floating petals, repeated rotations and competing entrance effects.
 - [ ] Three.js scene: optional progressive enhancement only. Pause rendering when off-screen or tab-hidden, respect reduced motion, and provide a static photographic fallback on low-power/mobile devices.
 - [ ] Respect `prefers-reduced-motion` in every animation system (GSAP, CSS, Three.js and Framer Motion); remove continuous loops and parallax when enabled.
 - [ ] Keep animations on transform/opacity where possible; avoid animating layout dimensions, heavy blur, large filters or expensive clip-path effects on mobile.
@@ -130,7 +132,7 @@ This checklist tracks work that is not yet complete in the current repository. P
 - [ ] Consolidate overlapping styling layers in `src/styles.css` and `src/premium.css`; remove duplicate/conflicting rules after visual regression checks.
 - [ ] Audit the current GSAP + CSS + Framer Motion animation ownership to prevent multiple systems animating the same element.
 - [ ] Fix the Three.js scene lifecycle: stop its animation loop when off-screen/tab-hidden, avoid continuous work under reduced motion, and ensure renderer/material/geometry cleanup remains complete.
-- [ ] Replace decorative glyph-based invitation headers in `InvitationPreview.tsx` and related template components with image-led, AI-generated visual compositions; retain accessible text content and editable invitation data.
+- [ ] (Nearly done: every template's card now uses a photo arch with an initials seal and no glyph ornaments, and Sacred Union shows the cover photo. Open question: the Rajwada template's drawn SVG marigold garland breaks the asset rule below but defines that template.) Replace decorative glyph-based invitation headers in `InvitationPreview.tsx` and related template components with image-led, AI-generated visual compositions; retain accessible text content and editable invitation data.
 - [ ] Remove duplicate template imagery and ensure every template has its own art-directed image, alt text and responsive crop.
 - [ ] Add visual regression screenshots for landing, template gallery, dashboard, editor, public invitation and RSVP states before and after the redesign.
 
